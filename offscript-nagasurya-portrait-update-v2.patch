@@ -1,0 +1,39 @@
+diff --git a/src/assets/nagasurya-portrait.png.asset.json b/src/assets/nagasurya-portrait.png.asset.json
+new file mode 100644
+index 0000000..8c03d0d
+--- /dev/null
++++ b/src/assets/nagasurya-portrait.png.asset.json
+@@ -0,0 +1,11 @@
++{
++  "version": 1,
++  "asset_id": "79fe58a7-0c1b-4480-b7d5-06c108a37353",
++  "project_id": "b11c376e-f96d-4d2c-bf30-7dc79fdf9b01",
++  "url": "/__l5e/assets-v1/79fe58a7-0c1b-4480-b7d5-06c108a37353/nagasurya-portrait.png",
++  "r2_key": "a/v1/b11c376e-f96d-4d2c-bf30-7dc79fdf9b01/79fe58a7-0c1b-4480-b7d5-06c108a37353/nagasurya-portrait.png",
++  "original_filename": "nagasurya-portrait.png",
++  "size": 3163662,
++  "content_type": "image/png",
++  "created_at": "2026-12-30T10:22:35Z"
++}
+diff --git a/src/components/offscript/Team.tsx b/src/components/offscript/Team.tsx
+index c8a9af6..86de82e 100644
+--- a/src/components/offscript/Team.tsx
++++ b/src/components/offscript/Team.tsx
+@@ -3,7 +3,7 @@ import gsap from "gsap";
+ import type { MouseEvent } from "react";
+ import { SectionLabel } from "./shared";
+ import gokul from "@/assets/gokul-portrait.png.asset.json";
+-import naga from "@/assets/naga-portrait.png.asset.json";
++import nagasurya from "@/assets/nagasurya-portrait.png.asset.json";
+ import gokulResume from "@/assets/gokul-resume.pdf.asset.json";
+ import nagaResume from "@/assets/nagasurya-resume.pdf.asset.json";
+ // Portraits are illustrations based on the founders' reference photographs.
+@@ -24,7 +24,7 @@ const people = [
+   {
+     name: "Nagasurya",
+     role: "CO-FOUNDER / UI/UX DESIGNER & DEVELOPER",
+-    image: naga.url,
++    image: nagasurya.url,
+     resume: nagaResume.url,
+     email: "nagasurya2211@gmail.com",
+     phone: "+91 93618 45563",

@@ -3,7 +3,7 @@ import gsap from "gsap";
 import type { MouseEvent } from "react";
 import { SectionLabel } from "./shared";
 import gokul from "@/assets/gokul-portrait.png.asset.json";
-import naga from "@/assets/naga-portrait.png.asset.json";
+import nagasurya from "@/assets/nagasurya-portrait.png.asset.json";
 import gokulResume from "@/assets/gokul-resume.pdf.asset.json";
 import nagaResume from "@/assets/nagasurya-resume.pdf.asset.json";
 // Portraits are illustrations based on the founders' reference photographs.
@@ -24,7 +24,7 @@ const people = [
   {
     name: "Nagasurya",
     role: "CO-FOUNDER / UI/UX DESIGNER & DEVELOPER",
-    image: naga.url,
+    image: nagasurya.url,
     resume: nagaResume.url,
     email: "nagasurya2211@gmail.com",
     phone: "+91 93618 45563",

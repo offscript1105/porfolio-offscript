@@ -52,7 +52,7 @@ export function Contact() {
             and when you’d like it ready.
           </p>
           <button className="email-copy" onClick={copy}>
-            hello@offscript.studio {copied ? <Check size={22} /> : <Copy size={22} />}
+            offscript1105@gmail.com {copied ? <Check size={22} /> : <Copy size={22} />}
           </button>
           <span className="small contact-hint" role="status">
             {copied ? "EMAIL ADDRESS COPIED" : "CLICK THE ADDRESS TO COPY IT"}
