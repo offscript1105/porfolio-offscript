@@ -1,0 +1,24 @@
+diff --git a/src/styles.css b/src/styles.css
+index a7561a0..52c1c36 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -91,9 +91,6 @@ h1,
+ h2,
+ h3,
+ .wordmark {
+-  display: inline-flex;
+-  align-items: center;
+-  gap: 9px;
+   font-family: var(--font-heading);
+ }
+ button:focus-visible,
+@@ -164,6 +161,9 @@ textarea:focus-visible {
+   background: var(--background);
+ }
+ .wordmark {
++  display: inline-flex;
++  align-items: center;
++  gap: 9px;
+   font-size: 28px;
+   font-weight: 700;
+   letter-spacing: -1.8px;
