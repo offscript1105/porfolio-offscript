@@ -53,7 +53,7 @@ export function Hero() {
         <div className="hero-stats">
           <div>
             <strong>
-              20<span>+</span>
+              2<span>+</span>
             </strong>
             <span>PROJECTS</span>
           </div>
