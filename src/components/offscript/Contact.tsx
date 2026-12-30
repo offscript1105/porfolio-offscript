@@ -17,6 +17,8 @@ export function Contact() {
   const [type, setType] = useState("Website");
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const [letterHeight, setLetterHeight] = useState(0);
+  const letter = useRef<HTMLFormElement>(null);
   const success = useRef<HTMLDivElement>(null);
   const submit = useServerFn(submitContact);
   const mutation = useMutation({ mutationFn: submit });
@@ -56,18 +58,33 @@ export function Contact() {
             {copied ? "EMAIL ADDRESS COPIED" : "CLICK THE ADDRESS TO COPY IT"}
           </span>
         </div>
-        <div className="form-wrap">
+        <div className="form-wrap" data-letter-slot>
           {sent ? (
-            <div className="form-success" ref={success}>
+            <div
+              className="form-success"
+              ref={success}
+              role="status"
+              style={{ minHeight: letterHeight }}
+            >
               <Check size={40} />
-              <h3>Thanks for getting in touch.</h3>
-              <p>We’ve received your project details.</p>
-              <button className="text-link" onClick={() => setSent(false)}>
+              <h3>Your letter’s on its way.</h3>
+              <p>Thanks for getting in touch. We’ve received your project details.</p>
+              <button
+                className="text-link"
+                onClick={() => {
+                  setSent(false);
+                  window.dispatchEvent(new Event("offscript-letter-reopen"));
+                }}
+              >
                 Send another idea ↗
               </button>
             </div>
           ) : (
             <form
+              ref={letter}
+              className="letter"
+              data-letter
+              aria-labelledby="letter-title"
               onSubmit={async (e) => {
                 e.preventDefault();
                 if (mutation.isPending) return;
@@ -88,6 +105,7 @@ export function Contact() {
                 try {
                   const result = await mutation.mutateAsync({ data: input.data });
                   if (result.ok) {
+                    setLetterHeight(letter.current?.offsetHeight ?? 0);
                     setSent(true);
                     window.dispatchEvent(new Event("offscript-enquiry-sent"));
                     requestAnimationFrame(() => {
@@ -95,7 +113,12 @@ export function Contact() {
                         success.current &&
                         !matchMedia("(prefers-reduced-motion: reduce)").matches
                       )
-                        gsap.from(success.current, { y: 20, opacity: 0, duration: 0.5 });
+                        gsap.from(success.current, {
+                          y: 20,
+                          opacity: 0,
+                          duration: 0.6,
+                          delay: 0.7,
+                        });
                     });
                   } else setError("Your enquiry couldn’t be saved. Please try again.");
                 } catch {
@@ -103,16 +126,35 @@ export function Contact() {
                 }
               }}
             >
+              <div className="letter-head">
+                <div>
+                  <h3 id="letter-title">Dear Offscript,</h3>
+                  <p>For Gokul & Nagasurya</p>
+                </div>
+                <span className="letter-stamp" aria-hidden="true">
+                  <b>✳</b>
+                  OFFSCRIPT
+                  <br />
+                  INDIA
+                </span>
+              </div>
               <div className="form-row">
                 <label>
                   Your name
-                  <input name="name" required placeholder="Alex Morgan" maxLength={100} />
+                  <input
+                    name="name"
+                    autoComplete="name"
+                    required
+                    placeholder="Alex Morgan"
+                    maxLength={100}
+                  />
                 </label>
                 <label>
                   Email address
                   <input
                     name="email"
                     type="email"
+                    autoComplete="email"
                     required
                     placeholder="alex@yourbrand.com"
                     maxLength={254}
@@ -170,6 +212,13 @@ export function Contact() {
                 </button>
               </div>
             </form>
+          )}
+          {!sent && (
+            <div className="letter-folds" aria-hidden="true">
+              <i className="fold-top" />
+              <i />
+              <i className="fold-bottom" />
+            </div>
           )}
           {error && (
             <p role="alert" className="form-error">
