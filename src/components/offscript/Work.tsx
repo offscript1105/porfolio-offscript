@@ -29,7 +29,7 @@ const projects: Project[] = [
       "Our first clothing-business demo. A dark-and-gold storefront with a 3D opening, a product collection, and WhatsApp ordering.",
     year: "2026",
     theme: "clothing",
-    url: "https://clothing-demo-sigma.vercel.app/",
+    url: "https://velvet-thread-vt.vercel.app/",
   },
   {
     name: "NovaFit",
