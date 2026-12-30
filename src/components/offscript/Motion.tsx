@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Lenis from "lenis";
 import { MobileGuide } from "./MobileGuide";
+import { onIntroFinished } from "./intro";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 export function Motion() {
   const cursor = useRef<HTMLDivElement>(null);
@@ -15,6 +16,7 @@ export function Motion() {
     const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
     const mobile = matchMedia("(max-width: 999px)").matches;
     let lenis: Lenis | null = null;
+    let stopWaiting = () => {};
     const tick = (t: number) => lenis?.raf(t * 1000);
     if (!reduced) {
       // Preserve native touch scrolling; smooth only mouse/wheel navigation.
@@ -24,21 +26,22 @@ export function Motion() {
         gsap.ticker.add(tick);
       }
       gsap.ticker.lagSmoothing(0);
-      gsap.from(".hero-line", {
+      // Held behind the curtain, then released as it lifts.
+      const opening = gsap.timeline({ paused: true });
+      opening.from(".hero-line", {
         y: mobile ? 28 : 70,
         opacity: 0,
         duration: mobile ? 0.7 : 1,
         stagger: 0.12,
         ease: "power3.out",
-        delay: 1.1,
+        delay: 0.3,
       });
-      gsap.from(".hero-eyebrow,.hero-description,.hero-bottom", {
-        opacity: 0,
-        y: 15,
-        duration: 0.7,
-        stagger: 0.1,
-        delay: 1.3,
-      });
+      opening.from(
+        ".hero-eyebrow,.hero-description,.hero-bottom",
+        { opacity: 0, y: 15, duration: 0.7, stagger: 0.1 },
+        0.55,
+      );
+      stopWaiting = onIntroFinished(() => opening.play());
       document.querySelectorAll(".reveal-heading").forEach((el) => {
         const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
         const nodes: Text[] = [];
@@ -98,7 +101,8 @@ export function Motion() {
     });
     const move = (e: MouseEvent) => {
       if (!cursor.current || !ring.current) return;
-      gsap.set(cursor.current, { x: e.clientX, y: e.clientY });
+      gsap.set(cursor.current, { x: e.clientX, y: e.clientY, opacity: 1 });
+      gsap.set(ring.current, { opacity: 1 });
       gsap.to(ring.current, { x: e.clientX, y: e.clientY, duration: reduced ? 0 : 0.16 });
       const target = (e.target as HTMLElement).closest<HTMLElement>("[data-cursor]");
       ring.current.textContent = target?.dataset["cursor"] ?? "";
@@ -200,7 +204,14 @@ export function Motion() {
           el.removeEventListener("mouseleave", leave);
         });
       });
+    // Opening a service or filtering work changes the page length; re-measure scroll positions.
+    const remeasure = gsap.delayedCall(0.2, () => ScrollTrigger.refresh()).pause();
+    const pageSize = new ResizeObserver(() => remeasure.restart(true));
+    pageSize.observe(document.body);
     return () => {
+      stopWaiting();
+      pageSize.disconnect();
+      remeasure.kill();
       window.removeEventListener("mousemove", move);
       cleanups.forEach((f) => f());
       gsap.ticker.remove(tick);

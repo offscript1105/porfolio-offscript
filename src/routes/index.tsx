@@ -40,8 +40,9 @@ function Guide() {
   const [enabled, setEnabled] = useState(false);
   useEffect(() => {
     const media = matchMedia("(min-width: 1000px) and (prefers-reduced-motion: no-preference)");
-    setEnabled(media.matches);
-    const update = () => setEnabled(media.matches);
+    const canDraw = Boolean(document.createElement("canvas").getContext("webgl2"));
+    const update = () => setEnabled(canDraw && media.matches);
+    update();
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
@@ -54,6 +55,7 @@ function Guide() {
 function Index() {
   return (
     <>
+      <Loader />
       <a href="#work" className="skip-link">
         Skip to content
       </a>
@@ -70,7 +72,6 @@ function Index() {
       </main>
       <Footer />
       <ClientOnly fallback={null}>
-        <Loader />
         <Guide />
         <Motion />
       </ClientOnly>
