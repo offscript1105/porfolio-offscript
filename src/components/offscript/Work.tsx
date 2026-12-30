@@ -1,14 +1,36 @@
 import { useState } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { SectionLabel } from "./shared";
 import fitness from "@/assets/fitness.jpg.asset.json";
 import coffee from "@/assets/coffee.jpg.asset.json";
 import finance from "@/assets/finance.jpg.asset.json";
 import travel from "@/assets/travel.jpg.asset.json";
+import clothing from "@/assets/velvet-threads-preview.png.asset.json";
+type Project = {
+  name: string;
+  category: string;
+  tags: string[];
+  image: string;
+  description: string;
+  year: string;
+  theme: string;
+  url?: string;
+};
 // Replace these concept project photographs and copy with completed client work.
-const projects = [
+const projects: Project[] = [
+  {
+    name: "Velvet Threads",
+    category: "Web",
+    tags: ["CLOTHING STOREFRONT", "LIVE DEMO"],
+    image: clothing.url,
+    description:
+      "Our first clothing-business demo. A dark-and-gold storefront with a 3D opening, a product collection, and WhatsApp ordering.",
+    year: "2026",
+    theme: "clothing",
+    url: "https://clothing-demo-sigma.vercel.app/",
+  },
   {
     name: "NovaFit",
     category: "Web",
@@ -57,12 +79,12 @@ export function Work() {
   const [selected, setSelected] = useState<(typeof projects)[number] | null>(null);
   return (
     <section id="work" className="work section">
-      <SectionLabel number="01">IDEAS WE’VE BEEN EXPLORING</SectionLabel>
+      <SectionLabel number="01">WHAT WE’VE BEEN WORKING ON</SectionLabel>
       <div className="section-heading-row">
         <h2 className="reveal-heading">
-          SELECTED WORK<span className="heading-count">(04)</span>
+          SELECTED WORK<span className="heading-count">(05)</span>
         </h2>
-        <span className="muted small">FOUR CONCEPTS. DIFFERENT DIRECTIONS.</span>
+        <span className="muted small">ONE LIVE DEMO. FOUR CONCEPTS.</span>
       </div>
       <div className="work-topline">
         <div className="filters" aria-label="Filter projects">
@@ -81,11 +103,16 @@ export function Work() {
               }
             >
               {x}
-              <span>{x === "All" ? "04" : x === "Web" ? "02" : "01"}</span>
+              <span>
+                {String(projects.filter((p) => x === "All" || p.category === x).length).padStart(
+                  2,
+                  "0",
+                )}
+              </span>
             </button>
           ))}
         </div>
-        <span className="small muted">SELECTED CONCEPTS / 2026</span>
+        <span className="small muted">DEMOS & CONCEPTS / 2026</span>
       </div>
       <div className="project-list">
         {projects
@@ -95,37 +122,57 @@ export function Work() {
               key={p.name}
               className={`project-row ${projects.indexOf(p) % 2 ? "reverse" : ""}`}
             >
-              <button
-                className={`project-image ${p.theme}`}
-                data-cursor="VIEW"
-                onClick={() => setSelected(p)}
-                aria-label={`View ${p.name} case study`}
-              >
-                <img loading="lazy" src={p.image} alt={`${p.name} concept inspiration`} />
-                <div className="project-art">
-                  <span>
-                    {p.theme === "fitness"
-                      ? "MOVE BEYOND."
-                      : p.theme === "coffee"
-                        ? "brewhaus."
-                        : p.theme === "finance"
-                          ? "Less noise. More insight."
-                          : "GO SOMEWHERE NEW."}
+              {p.url ? (
+                <a
+                  className={`project-image ${p.theme}`}
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="VISIT"
+                  aria-label={`Visit ${p.name} live demo (opens in a new tab)`}
+                >
+                  <img
+                    loading="lazy"
+                    src={p.image}
+                    alt="Velvet Threads clothing demo: dark-and-gold storefront with a 3D hoodie"
+                  />
+                  <span className="project-image-arrow">
+                    <ArrowUpRight />
                   </span>
-                  <small>
-                    {p.theme === "fitness"
-                      ? "FIND YOUR WORKOUT"
-                      : p.theme === "coffee"
-                        ? "SLOW MORNINGS. GREAT COFFEE."
-                        : p.theme === "finance"
-                          ? "YOUR FINANCES AT A GLANCE"
-                          : "A DIFFERENT WAY TO EXPLORE"}
-                  </small>
-                </div>
-                <span className="project-image-arrow">
-                  <ArrowUpRight />
-                </span>
-              </button>
+                </a>
+              ) : (
+                <button
+                  className={`project-image ${p.theme}`}
+                  data-cursor="VIEW"
+                  onClick={() => setSelected(p)}
+                  aria-label={`View ${p.name} case study`}
+                >
+                  <img loading="lazy" src={p.image} alt={`${p.name} concept inspiration`} />
+                  <div className="project-art">
+                    <span>
+                      {p.theme === "fitness"
+                        ? "MOVE BEYOND."
+                        : p.theme === "coffee"
+                          ? "brewhaus."
+                          : p.theme === "finance"
+                            ? "Less noise. More insight."
+                            : "GO SOMEWHERE NEW."}
+                    </span>
+                    <small>
+                      {p.theme === "fitness"
+                        ? "FIND YOUR WORKOUT"
+                        : p.theme === "coffee"
+                          ? "SLOW MORNINGS. GREAT COFFEE."
+                          : p.theme === "finance"
+                            ? "YOUR FINANCES AT A GLANCE"
+                            : "A DIFFERENT WAY TO EXPLORE"}
+                    </small>
+                  </div>
+                  <span className="project-image-arrow">
+                    <ArrowUpRight />
+                  </span>
+                </button>
+              )}
               <div className="project-copy">
                 <div className="project-meta">
                   <span>0{projects.indexOf(p) + 1} /</span>
@@ -138,9 +185,15 @@ export function Work() {
                   ))}
                 </div>
                 <p>{p.description}</p>
-                <button className="case-link" onClick={() => setSelected(p)}>
-                  View Case Study <ArrowUpRight size={17} />
-                </button>
+                {p.url ? (
+                  <a className="case-link" href={p.url} target="_blank" rel="noopener noreferrer">
+                    Visit Live Demo <ArrowUpRight size={17} />
+                  </a>
+                ) : (
+                  <button className="case-link" onClick={() => setSelected(p)}>
+                    View Case Study <ArrowUpRight size={17} />
+                  </button>
+                )}
               </div>
             </article>
           ))}

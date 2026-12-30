@@ -12,6 +12,7 @@ import {
 import { submitContact } from "@/lib/contact.functions";
 import { contactSchema } from "@/lib/contact-schema";
 import gsap from "gsap";
+import { Logo } from "./Logo";
 export function Contact() {
   const [copied, setCopied] = useState(false);
   const [type, setType] = useState("Website");
@@ -132,7 +133,7 @@ export function Contact() {
                   <p>For Gokul & Nagasurya</p>
                 </div>
                 <span className="letter-stamp" aria-hidden="true">
-                  <b>✳</b>
+                  <Logo />
                   OFFSCRIPT
                   <br />
                   INDIA

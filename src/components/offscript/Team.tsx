@@ -2,6 +2,7 @@ import { Mail, Phone, Github, Linkedin, FileDown } from "lucide-react";
 import gsap from "gsap";
 import type { MouseEvent } from "react";
 import { SectionLabel } from "./shared";
+import { Logo } from "./Logo";
 import gokul from "@/assets/gokul-portrait.png.asset.json";
 import nagasurya from "@/assets/nagasurya-portrait.png.asset.json";
 import gokulResume from "@/assets/gokul-resume.pdf.asset.json";
@@ -74,7 +75,7 @@ export function Team() {
             >
               <img src={p.image} alt={`Illustrated portrait of ${p.name}`} loading="lazy" />
               <span className="portrait-label">0{i + 1} / THE CO-FOUNDER</span>
-              <span className="portrait-star">✳</span>
+              <Logo className="portrait-logo" />
             </div>
             <h3>{p.name}</h3>
             <span className="person-role">{p.role}</span>

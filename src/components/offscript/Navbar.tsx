@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Pill } from "./shared";
+import { Logo } from "./Logo";
 export function Navbar() {
   const [open, setOpen] = useState(false);
   return (
@@ -8,6 +9,7 @@ export function Navbar() {
       <div className="scroll-progress" />
       <header className="navbar">
         <a href="#top" className="wordmark" aria-label="Offscript home">
+          <Logo />
           OFFSCRIPT<sup>®</sup>
         </a>
         <nav aria-label="Main navigation" className={open ? "nav-links is-open" : "nav-links"}>
