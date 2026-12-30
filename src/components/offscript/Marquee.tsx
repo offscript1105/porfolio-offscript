@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Pause, Play } from "lucide-react";
+import { Logo } from "./Logo";
 export function Marquee() {
   const ref = useRef<HTMLDivElement>(null);
   const tween = useRef<gsap.core.Tween | null>(null);
@@ -36,8 +37,26 @@ export function Marquee() {
         <div className="marquee-track">
           {[0, 1].map((n) => (
             <span key={n} aria-hidden={n === 1}>
-              WEB DEVELOPMENT <b>✳</b> UI/UX DESIGN <b>✳</b> 3D & ANIMATION <b>✳</b> LANDING PAGES{" "}
-              <b>✳</b> E-COMMERCE <b>✳</b>{" "}
+              WEB DEVELOPMENT{" "}
+              <b>
+                <Logo />
+              </b>{" "}
+              UI/UX DESIGN{" "}
+              <b>
+                <Logo />
+              </b>{" "}
+              3D & ANIMATION{" "}
+              <b>
+                <Logo />
+              </b>{" "}
+              LANDING PAGES{" "}
+              <b>
+                <Logo />
+              </b>{" "}
+              E-COMMERCE{" "}
+              <b>
+                <Logo />
+              </b>{" "}
             </span>
           ))}
         </div>

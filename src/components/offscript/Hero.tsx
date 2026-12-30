@@ -1,5 +1,6 @@
 import { ArrowDown } from "lucide-react";
 import { Pill } from "./shared";
+import { Logo } from "./Logo";
 export function Hero() {
   return (
     <section id="top" className="hero">
@@ -25,7 +26,7 @@ export function Hero() {
           </span>
         </div>
         <div className="hero-description">
-          <span className="small-cross">✳</span>
+          <Logo className="small-cross" />
           <div>
             <p>
               We’re Gokul and Nagasurya. We design and develop websites together, from the first

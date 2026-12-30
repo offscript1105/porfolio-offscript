@@ -91,6 +91,9 @@ h1,
 h2,
 h3,
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--font-heading);
 }
 button:focus-visible,
@@ -273,6 +276,7 @@ textarea:focus-visible {
   max-width: 465px;
 }
 .small-cross {
+  flex-shrink: 0;
   font-size: 32px;
   color: var(--foreground);
   line-height: 1;
@@ -736,11 +740,12 @@ h2 {
   background: var(--foreground);
   padding: 8px 10px;
 }
-.portrait-star {
+.portrait-logo {
   position: absolute;
   right: 20px;
   bottom: 15px;
-  font-size: 55px;
+  width: 55px;
+  height: 55px;
   color: var(--background);
 }
 .person h3 {
@@ -1614,10 +1619,11 @@ h2 {
   text-align: center;
   transform: rotate(4deg);
 }
-.letter-stamp b {
+.letter-stamp .offscript-logo {
   display: block;
-  font-size: 20px;
-  line-height: 1.1;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto 4px;
 }
 .letter label {
   font-size: 12px;
@@ -1702,5 +1708,48 @@ h2 {
   .letter textarea,
   .letter [data-slot="select-trigger"] {
     font-size: 16px;
+  }
+}
+
+/* Offscript's open-frame logo: no star or sunburst motifs. */
+.offscript-logo {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.wordmark .offscript-logo {
+  width: 28px;
+  height: 28px;
+}
+.small-cross.offscript-logo {
+  width: 32px;
+  height: 32px;
+}
+.portrait-logo.offscript-logo {
+  width: 55px;
+  height: 55px;
+}
+.marquee-track b .offscript-logo {
+  width: 25px;
+  height: 25px;
+}
+.footer-bottom .offscript-logo {
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+}
+.project-image.clothing img {
+  opacity: 1;
+  object-position: center;
+}
+@media (max-width: 600px) {
+  .wordmark {
+    gap: 6px;
+  }
+  .wordmark .offscript-logo {
+    width: 22px;
+    height: 22px;
   }
 }
