@@ -3,7 +3,7 @@ import { useNavigate, useSearch } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { SectionLabel } from "./shared";
-import fitnessforge from "@/assets/fitness.jpg.asset.json";
+import fitnessforge from "@/assets/fitnessforge.jpg.asset.json";
 import fitness from "@/assets/fitness.jpg.asset.json";
 import coffee from "@/assets/coffee.jpg.asset.json";
 import finance from "@/assets/finance.jpg.asset.json";
