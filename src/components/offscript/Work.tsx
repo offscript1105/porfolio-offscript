@@ -32,6 +32,17 @@ const projects: Project[] = [
     url: "https://velvet-thread-vt.vercel.app/",
   },
   {
+    name: "Forge Fitness",
+    category: "Web",
+    tags: ["FITNESS", "LIVE DEMO"],
+    image: fitness.url,
+    description:
+      "A fitness landing-page concept that puts the workouts first and makes the sign-up easy to find.",
+    year: "2026",
+    theme: "fitness",
+    url: "https://forgefitness123.vercel.app/",
+  },
+  {
     name: "NovaFit",
     category: "Web",
     tags: ["WEB DEVELOPMENT", "FITNESS"],
