@@ -3,7 +3,7 @@ import { useNavigate, useSearch } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { SectionLabel } from "./shared";
-import fitnessforge from "@/assets/fitnessforge.jpg.asset.json";
+import fitnessforge1 from "@/assets/fitnessforge1.jpg.asset.json";
 import fitness from "@/assets/fitness.jpg.asset.json";
 import coffee from "@/assets/coffee.jpg.asset.json";
 import finance from "@/assets/finance.jpg.asset.json";
@@ -36,7 +36,7 @@ const projects: Project[] = [
     name: "Forge Fitness",
     category: "Web",
     tags: ["FITNESS", "LIVE DEMO"],
-    image: fitnessforge.url,
+    image: fitnessforge1.url,
     description:
       "A fitness landing-page concept that puts the workouts first and makes the sign-up easy to find.",
     year: "2026",
