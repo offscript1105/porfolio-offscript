@@ -11,10 +11,10 @@ import nagaResume from "@/assets/nagasurya-resume.pdf.asset.json";
 const people = [
   {
     name: "Gokul Krishna",
-    role: "CO-FOUNDER / FRONTEND DEVELOPER",
+    role: "CO-FOUNDER / FULL STACK DEVELOPER",
     image: gokul.url,
     resume: gokulResume.url,
-    email: "2023115049@student.annauniv.edu",
+    email: "ngokulkrishna3055@gmail.com",
     phone: "+91 90423 24312",
     tel: "919042324312",
     github: "GokulKrishna3055",
